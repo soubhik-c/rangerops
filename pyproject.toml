@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "rangercli"
+description = "Cli wrapper over ranger client api(s) to export/import policies etc."
+authors = [
+    { name = "vik", email = "csbcy-os@yahoo.com" },
+]
+maintainers = [
+    { name = "vik", email = "csbcy-os@yahoo.com" },
+]
+keywords = ["ranger", "rangercli", "apache-ranger"]
+license = { file = "LICENSE" }
+readme = "README.md"
+requires-python = ">= 3.8.0"
+classifiers= [
+    'Development Status :: 5 - Production/Stable',
+    'Intended Audience :: Developers',
+    'License :: OSI Approved :: Apache Software License',
+    'Programming Language :: Python :: 3',
+    'Programming Language :: Python :: 3.8',
+    'Programming Language :: Python :: 3.9',
+    'Programming Language :: Python :: 3.10',
+    'Programming Language :: Python :: 3.11',
+    'Programming Language :: Python :: 3.12',
+    'Programming Language :: Python :: 3.13',
+]
+dynamic = ["version"]
+
+[project.scripts]
+rangercli = "rangercli.commands:main"
+
+#[project.dependencies]
+
+[project.optional-dependencies]
+build = [
+    'build==1.2.2.post1',
+    'pip==25.0.1',
+    'licenseheaders==0.8.8',
+]
+test = [
+
+]
+lint = [
+
+]
+dev = [ "rangercli[build,test,lint]",]
